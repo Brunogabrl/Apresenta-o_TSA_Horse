@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1920, height=1080"/>
+<!-- Filme de abertura (14 s): o haras isométrico ganha vida. porteira da Prosperidade 0 a 1,6 · piquetes até 3,4 · cocheira 3,8 a 6,8 ·
+     áreas ligadas ao sistema 7,4 a 10,2 · tese 10,6. Termina no mesmo quadro da cena 01.
+     Partitura em producao/audio/gerar_trilha.py segue estes tempos. -->
+<script src="assets/gsap.min.js"></script>
+<script>window.ISO_LOGO = 'assets/prosperidade.png'; window.ISO_NOME = 'FAZENDA PROSPERIDADE';</script>
+<script src="assets/iso.js"></script>
+<link rel="stylesheet" href="assets/filme.css"/>
+<style>
+#lk{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+#sis{position:absolute;left:960px;top:150px;transform:translateX(-50%);opacity:0;background:#fff;border:1px solid #E1DCD4;border-radius:8px;padding:18px 26px;box-shadow:0 30px 60px -30px rgba(40,28,20,.45);--mk:40px}
+#wa{position:absolute;left:1500px;top:330px;width:420px;opacity:0;background:#fff;border-left:6px solid #25D366;border-radius:8px;padding:16px 20px;box-shadow:0 30px 60px -30px rgba(40,28,20,.45)}
+#wa small{font-size:18px;font-weight:800;color:#128C7E}#wa p{font-size:22px;line-height:1.35;margin-top:6px}
+#final{position:absolute;left:110px;top:170px;width:760px}
+#mk{--mk:52px;opacity:0;margin-bottom:34px}
+#fk{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8E5E33;opacity:0}
+#fk::before{content:'';width:30px;height:3px;border-radius:2px;background:currentColor}
+#ft{font-size:80px;line-height:1.02;font-weight:900;letter-spacing:-.03em;margin-top:22px}
+#ft span{display:inline-block;opacity:0}#ft em{font-style:normal;color:#8E5E33}
+</style>
+</head>
+<body>
+<div id="root" data-layout-allow-occlusion data-composition-id="main" data-start="0" data-duration="14" data-width="1920" data-height="1080">
+  <div id="cam" class="clip" data-start="0" data-duration="14"></div>
+  <svg id="lk" class="clip" data-start="0" data-duration="14"></svg>
+  <div class="pin clip" id="p0" data-start="0" data-duration="14"><span>Cocheira</span><i></i></div>
+  <div class="pin clip" id="p1" data-start="0" data-duration="14"><span>Piquetes</span><i></i></div>
+  <div class="pin clip" id="p2" data-start="0" data-duration="14"><span>Galpão de feno</span><i></i></div>
+  <div class="pin clip" id="p3" data-start="0" data-duration="14"><span>Escritório</span><i></i></div>
+  <div id="sis" class="clip" data-start="0" data-duration="14"><div class="mk"><img src="assets/tsa-monograma-preto.png" alt=""/><i></i><b><small>Sistema de</small><span>Gestão da <em>Fazenda</em></span></b></div></div>
+  <div id="wa" class="clip" data-start="0" data-duration="14"><small>WhatsApp do proprietário</small><p><b>Atualização da fazenda.</b> Vacina do Imperador registrada às 15:34.</p></div>
+  <div id="c1" class="cap clip" data-start="0" data-duration="14"><small>Fazenda Prosperidade</small>Uma fazenda tem muitos cuidados.</div>
+  <div id="c2" class="cap clip" data-start="0" data-duration="14"><small>Cocheira</small>Cada animal, uma rotina.</div>
+  <div id="c3" class="cap clip" data-start="0" data-duration="14"><small>Gestão</small>E cada registro chega a quem decide.</div>
+  <div id="final" class="clip" data-start="0" data-duration="14">
+    <div class="mk" id="mk"><img src="assets/tsa-monograma-preto.png" alt=""/><i></i><b><small>Sistema de</small><span>Gestão da <em>Fazenda</em></span></b></div>
+    <div id="fk">Proposta conceitual de sistema</div>
+    <h1 id="ft"><span>Gestão</span> <span>e</span> <span>cuidado</span><br><span>em</span> <span>um</span> <span><em>só</em></span> <span><em>lugar.</em></span></h1>
+  </div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const cap = (id, a, b) => { tl.fromTo('#' + id, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .45, ease: 'power3.out' }, a); tl.to('#' + id, { opacity: 0, y: 10, duration: .3, ease: 'power2.in' }, b); };
+  cap('c1', .6, 3.2); cap('c2', 4.0, 6.7); cap('c3', 7.5, 10.1);
+  tl.fromTo('#sis', { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, 8.3);
+  tl.fromTo('#wa', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .5, ease: 'back.out(1.4)' }, 9.3);
+  tl.to('#sis, #wa', { opacity: 0, duration: .4 }, 10.3);
+  tl.fromTo('#mk', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, 11);
+  tl.fromTo('#fk', { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out' }, 11.15);
+  tl.fromTo('#ft span', { opacity: 0, y: 14, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .45, stagger: .09, ease: 'power3.out' }, 11.25);
+  window.__timelines['main'] = tl;
+})();
+</script>
+<script type="module">
+import { montar, camera, clamp01, smooth } from './assets/vida.js';
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let render = null;
+async function build() {
+  await document.fonts.ready;
+  const cam = document.getElementById('cam');
+  const M = montar(cam, [680, 110, 1300], [
+    { id: 'valente', pel: 'alaz', dir: 'x', rota: [[0, 4, 18], [7, 12, 18]] },
+    { id: 'duque', pel: 'alaz', dir: 'y', rota: [[0, 15, 4], [7, 15, 12]] },
+    { id: 'estrela', pel: 'alaz', dir: 'x', rota: [[0, 25, 19], [7, 33, 19]] },
+    { id: 'aurora', pel: 'alaz', dir: 'x', k: .7, rota: [[0, 29, 21.6], [7, 37, 21.6]], passo: 12 },
+    { id: 'joao', tipo: 'pessoa', cor: '#65452F', rota: [[3.6, 40, 36.2], [4.2, 37.5, 36.2], [5.2, 37.5, 53.5], [6.6, 12.5, 53.5], [14, 12.5, 53.5]], passo: 14 }
+  ]);
+  const P = M.pos;
+  const C = camera([
+    [0, 3.2, P(-1.5, 35.3, 6.2)], [1.5, 3.0, P(0, 34, 5.5)], [2.6, 2.3, P(30, 14)], [3.4, 2.15, P(28, 17)], [4.2, 2.6, P(16, 50, 2)], [6.9, 2.45, P(14, 51, 2)],
+    [7.9, 1.2, P(42, 36)], [10.3, 1.15, P(42, 36)], [11.6, 1, null], [14, 1, null]
+  ], P);
+  const pins = [[19, 51, 7.2], [32, 14, 1.4], [50, 52, 7.5], [68.5, 51, 6.4]];
+  const pe = [0, 1, 2, 3].map(i => document.getElementById('p' + i));
+  const svg = document.getElementById('lk');
+  svg.innerHTML = pins.map(() => '<path fill="none" stroke="#8E5E33" stroke-width="3" stroke-dasharray="7 8"/>').join('') + '<path id="lw" fill="none" stroke="#128C7E" stroke-width="3" stroke-dasharray="7 8"/>';
+  const PT = Array.from(svg.querySelectorAll('path'));
+  render = t => {
+    M.mover(t);
+    const c = C(t);
+    cam.style.transform = `translate(${c.x}px,${c.y}px) scale(${c.s})`;
+    pins.forEach((w, i) => {
+      const op = clamp01((t - 7.6 - i * .2) / .3) * (1 - clamp01((t - 10.2) / .3));
+      const [x, y] = c.na(P(...w));
+      pe[i].style.opacity = op; pe[i].style.transform = `translate(calc(${x}px - 50%),calc(${y}px - 100%)) scale(${.9 + .1 * smooth((t - 7.6 - i * .2) / .4)})`;
+      const k = clamp01((t - 8.2 - i * .12) / .5) * (1 - clamp01((t - 10.2) / .3)), ty = y - 70;
+      PT[i].setAttribute('d', `M${x},${ty} C${x},${(ty + 230) / 2} 960,${(ty + 230) / 2 + 60} 960,232`);
+      PT[i].style.opacity = k; PT[i].setAttribute('stroke-dashoffset', -t * 30);
+    });
+    const kw = clamp01((t - 9.1) / .4) * (1 - clamp01((t - 10.2) / .3));
+    PT[4].setAttribute('d', 'M1180,200 C1380,200 1480,250 1500,360'); PT[4].style.opacity = kw; PT[4].setAttribute('stroke-dashoffset', -t * 30);
+  };
+  render(window.__hfSeekT || 0);
+}
+window.__hf.buildReady.mundo = build();
+window.addEventListener('hf-seek', e => { window.__hfSeekT = e.detail.time; if (render) render(e.detail.time); });
+</script>
+</body>
+</html>

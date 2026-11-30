@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestão da Fazenda | Apresentação TSA</title>
+<meta name="description" content="Sistema de Gestão da Fazenda: apresentação comercial conceitual para fazendas que criam e cuidam de cavalos. Desenvolvido por Tavares Sistemas e Automação.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<!-- Apresentação comercial conceitual. Abre com dois cliques, sem internet e sem servidor. -->
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/scenes.css">
+<link rel="stylesheet" href="assets/css/hud.css">
+</head>
+<body>
+
+<main id="viewport">
+  <div id="stage" aria-live="polite">
+    <div id="scenes"></div>
+
+    <header id="brand" aria-hidden="true">
+      <span id="brand-n"></span><span id="brand-chapter"></span>
+      <img class="b-dark" src="assets/img/tsa-logo-preta.png" alt="">
+      <img class="b-light" src="assets/img/tsa-logo-branca.png" alt="">
+    </header>
+
+    <div id="film" hidden>
+      <video id="film-video" muted playsinline preload="auto"></video>
+      <div id="film-hint" hidden>Pressione <kbd>→</kbd> novamente para pular o vídeo</div>
+    </div>
+
+    <div id="chapter" aria-hidden="true">
+      <div class="ch-num"></div>
+      <div class="ch-rule"><i></i><b></b><i></i></div>
+      <div class="ch-title"></div>
+    </div>
+  </div>
+</main>
+
+<!-- Tela inicial: o clique libera tela cheia e áudio, conforme as regras do navegador -->
+<section id="gate">
+  <div class="gate-art" id="gate-art"></div>
+    <div class="gate-card">
+    <div class="gate-mk"><span id="gate-marca"></span></div>
+    <p class="gate-kicker">Proposta conceitual de sistema</p>
+    <h1>Gestão e cuidado em um <em>só lugar.</em></h1>
+    <div class="gate-rule"></div>
+    <p class="gate-sub">Os animais, a rotina da fazenda, a equipe e os custos reunidos em uma plataforma. Inclusive pelo WhatsApp.</p>
+    <div class="gate-actions">
+      <button id="start-narr" class="btn-primary"><i class="fa">&#xf04b;</i> Iniciar apresentação</button>
+      <button id="start-free" class="btn-ghost"><i class="fa">&#xf256;</i> Navegação manual</button>
+    </div>
+    <label class="gate-sound"><input type="checkbox" id="gate-audio" checked> <span>Trilha sonora em volume baixo</span></label>
+    <p class="gate-keys"><kbd>→</kbd> avançar <kbd>←</kbd> voltar <kbd>Espaço</kbd> pausar <kbd>F</kbd> tela cheia <kbd>G</kbd> índice <kbd>?</kbd> atalhos</p>
+  </div>
+  <footer class="gate-foot"><span>Desenvolvido por</span><img src="assets/img/tsa-logo-preta.png" alt="TSA, Tavares Sistemas e Automação"><small>Telas e dados ilustrativos</small></footer>
+</section>
+
+<!-- Índice de cenas -->
+<nav id="index" hidden aria-label="Índice de cenas">
+  <div class="idx-head">
+    <h2>Índice da apresentação</h2>
+    <button id="idx-close" class="hud-btn" aria-label="Fechar índice"><i class="fa">&#xf00d;</i></button>
+  </div>
+  <div id="idx-grid"></div>
+</nav>
+
+<!-- Ajuda -->
+<aside id="help" hidden aria-label="Atalhos de teclado">
+  <h2>Atalhos de teclado</h2>
+  <dl>
+    <dt><kbd>→</kbd> <kbd>PgDn</kbd></dt><dd>Concluir a etapa em curso ou avançar</dd>
+    <dt><kbd>←</kbd> <kbd>PgUp</kbd></dt><dd>Voltar etapa</dd>
+    <dt><kbd>Shift</kbd> + <kbd>→</kbd> <kbd>←</kbd></dt><dd>Próxima cena ou cena anterior</dd>
+    <dt><kbd>Espaço</kbd></dt><dd>Pausar ou retomar</dd>
+    <dt><kbd>F</kbd></dt><dd>Tela cheia</dd>
+    <dt><kbd>G</kbd></dt><dd>Índice de cenas</dd>
+    <dt><kbd>L</kbd></dt><dd>Alternar modo automático e manual</dd>
+    <dt><kbd>A</kbd></dt><dd>Avanço automático</dd>
+    <dt><kbd>M</kbd></dt><dd>Ligar ou desligar o áudio</dd>
+    <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Primeira ou última cena</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Fechar painéis</dd>
+  </dl>
+  <button id="help-close" class="btn-ghost">Fechar</button>
+</aside>
+
+<div id="pause-flag" hidden><i class="fa">&#xf04c;</i> Pausado</div>
+<div id="tip" hidden></div>
+<div id="rotate-hint" hidden>
+  <i class="fa">&#xf3cd;</i> Gire o aparelho para ver as telas maiores
+  <button id="rotate-close" aria-label="Dispensar aviso"><i class="fa">&#xf00d;</i></button>
+</div>
+
+<!-- Controles -->
+<div id="hud">
+  <div id="hud-bar">
+    <button class="hud-btn" id="b-prev" aria-label="Voltar" title="Voltar (←)"><i class="fa">&#xf053;</i></button>
+    <button class="hud-btn hud-main" id="b-play" aria-label="Pausar" title="Pausar ou retomar (Espaço)"><i class="fa">&#xf04c;</i></button>
+    <button class="hud-btn" id="b-next" aria-label="Avançar" title="Avançar (→)"><i class="fa">&#xf054;</i></button>
+    <div id="hud-label"><b id="hud-n">01 / 17</b><span id="hud-title"></span></div>
+    <button class="hud-btn hud-tx" id="b-mode" title="Alternar modo (L)" aria-label="Alternar modo"><span>Automático</span></button>
+    <button class="hud-btn" id="b-auto" aria-pressed="true" title="Avanço automático (A)" aria-label="Avanço automático"><i class="fa">&#xf2f9;</i></button>
+    <button class="hud-btn" id="b-index" title="Índice (G)" aria-label="Abrir índice"><i class="fa">&#xf00a;</i></button>
+    <div id="vol">
+      <button class="hud-btn" id="b-audio" title="Áudio (M)" aria-label="Ligar ou desligar o áudio"><i class="fa">&#xf6a9;</i></button>
+      <input id="vol-range" type="range" min="0" max="100" value="60" aria-label="Volume do áudio">
+    </div>
+    <button class="hud-btn" id="b-full" title="Tela cheia (F)" aria-label="Tela cheia"><i class="fa">&#xf065;</i></button>
+    <button class="hud-btn" id="b-help" title="Atalhos (?)" aria-label="Atalhos de teclado"><i class="fa">&#x3f;</i></button>
+  </div>
+</div>
+<div id="progress" aria-hidden="true"></div>
+<div id="steps" role="status"><span class="steps-live"><i class="fa">&#xf25a;</i> Tela interativa</span><span class="dots"></span><b id="steps-n"></b><span class="steps-next">Próxima cena <i class="fa">&#xf054;</i></span></div>
+
+<audio id="music" src="assets/audio/trilha.mp3" loop preload="auto"></audio>
+<audio id="score" preload="auto"></audio>
+
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script>window.ISO_LOGO = 'assets/img/cliente/prosperidade.png'; window.ISO_NOME = 'FAZENDA PROSPERIDADE';</script>
+<script src="assets/js/iso.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/kit.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/scenes/s01-abertura.js"></script>
+<script src="assets/js/scenes/s02-desafio.js"></script>
+<script src="assets/js/scenes/s03-proposta.js"></script>
+<script src="assets/js/scenes/s04-plantel.js"></script>
+<script src="assets/js/scenes/s05-historico.js"></script>
+<script src="assets/js/scenes/s06-saude.js"></script>
+<script src="assets/js/scenes/s07-alimentacao.js"></script>
+<script src="assets/js/scenes/s08-manejo.js"></script>
+<script src="assets/js/scenes/s09-instalacoes.js"></script>
+<script src="assets/js/scenes/s10-reproducao.js"></script>
+<script src="assets/js/scenes/s11-estoque.js"></script>
+<script src="assets/js/scenes/s12-whatsapp.js"></script>
+<script src="assets/js/scenes/s13-financeiro.js"></script>
+<script src="assets/js/scenes/s14-gestao.js"></script>
+<script src="assets/js/scenes/s15-jornada.js"></script>
+<script src="assets/js/scenes/s16-outras.js"></script>
+<script src="assets/js/scenes/s17-encerramento.js"></script>
+<script>
+  document.getElementById('gate-art').innerHTML = Iso.svg();
+  document.getElementById('gate-marca').outerHTML = Kit.marca('claro');
+  Deck.boot();
+</script>
+</body>
+</html>

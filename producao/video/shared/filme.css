@@ -1,0 +1,19 @@
+/* Base dos filmes: palco 1920×1080, Inter local, fundo areia como as cenas claras da apresentação */
+@font-face{font-family:'Inter';src:url(fonts/inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20C0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#F2F0EC}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(180deg,#F4F2EE 0%,#F2F0EC 55%,#E9E4DC 82%,#DFD8CD 100%);font-family:'Inter',sans-serif;color:#231B15;font-variant-numeric:tabular-nums}
+#cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#cam svg{position:absolute;display:block;overflow:visible}
+.cap{position:absolute;left:96px;bottom:96px;opacity:0;font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1.12;color:#fff;background:rgba(56,41,31,.94);padding:20px 36px 22px 30px;border-radius:6px}
+.cap small{display:block;font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#D9C4A6;margin-bottom:8px}
+.pin{position:absolute;left:0;top:0;opacity:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%}
+.pin span{background:#fff;border:1px solid #E1DCD4;border-radius:6px;padding:10px 18px;box-shadow:0 14px 32px -16px rgba(40,28,20,.35);font-size:26px;font-weight:800;white-space:nowrap}
+.pin i{width:2px;height:34px;background:#8E5E33}
+.mk{display:inline-flex;align-items:center;gap:.4em;font-size:var(--mk,52px);line-height:1;white-space:nowrap;color:#65452F}
+.mk img{height:1.02em;width:auto;display:block}
+.mk i{display:block;width:.06em;height:1.08em;background:currentColor;opacity:.32}
+.mk b{display:flex;flex-direction:column;font-weight:900;font-size:.62em;letter-spacing:.01em;color:#65452F;line-height:1}
+.mk b small{font-size:.42em;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8E5E33;margin-bottom:.3em}
+.mk b em{font-style:normal;color:#8E5E33}

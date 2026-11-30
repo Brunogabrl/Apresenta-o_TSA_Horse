@@ -1,0 +1,8 @@
+# Arquivos brutos e intermediários: o site usa só index.html e assets/
+producao/**/*.wav
+producao/video/*/.hyperframes/
+producao/video/*/assets/
+producao/video/_*.mp4
+producao/video/render.log
+testes/__pycache__/
+*.log

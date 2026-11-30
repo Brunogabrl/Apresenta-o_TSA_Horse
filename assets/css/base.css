@@ -1,0 +1,85 @@
+/* Fundamentos: padrão visual do kit TSA (Inter, degradê de capa, grade de 60 px, revelação pixel drift)
+   com a paleta do fazendas de cavalos pedida no briefing: branco, areia, cinzas quentes, marrons e café.
+   Toda cor em hexadecimal mora neste bloco :root. As telas usam só os tokens. */
+@font-face{font-family:'Inter';src:url(../fonts/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url(../fonts/inter-latin-ext.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:'FA';src:url(../fonts/fa-solid-900.woff2) format('woff2');font-weight:900;font-display:block}
+@font-face{font-family:'FAB';src:url(../fonts/fa-brands-400.woff2) format('woff2');font-weight:400;font-display:block}
+
+:root{
+  /* Núcleo marrom: identidade e destaque */
+  --brand:#65452F;       /* marrom principal: botões, barras, identidade */
+  --brand-2:#4B3324;     /* marrom profundo: barra lateral do software */
+  --brand-3:#38291F;     /* café escuro: fundos escuros */
+  --brand-m:#8B735E;     /* marrom suave: séries secundárias, apoio */
+  --brand-v:#8E5E33;     /* caramelo: item ativo, foco, destaque em fundo claro */
+  --brand-l:#D9C4A6;     /* areia dourada: só sobre fundo escuro */
+  --brand-s:#F6F0E7;     /* areia suave: linha selecionada, fundo de destaque */
+  --brand-s2:#EBDFCD;
+  /* Tinta e cinzas quentes */
+  --ink:#231B15; --slate:#3E352E; --muted:#6F655C; --muted-2:#9B9188;
+  --paper:#FFFFFF; --bg:#F2F0EC; --bg-2:#E9E5DE; --line:#E1DCD4; --line-2:#D6D1C9; --line-3:#EFECE7;
+  --graphite:#2A211B; --dot:#6A5444; --phone:#1E1612; --phone-e:#3A2E26;
+  /* Situação: discreta, só no marcador e no texto */
+  --ok:#3F7A4F; --ok-s:#E8F1EA;
+  --warn:#C08A2E; --warn-t:#875D12; --warn-s:#FBF1DE;
+  --bad:#B8493E; --bad-t:#9E3A30; --bad-s:#FAEAE7;
+  /* WhatsApp: só no canal de mensagens */
+  --wa:#25D366; --wa-2:#128C7E; --wa-out:#DCF8C6; --wa-bg:#EFE7DD; --wa-head:#075E54;
+  /* Sombras quentes */
+  --sh-1:0 1px 2px rgba(40,28,20,.06);
+  --sh-2:0 14px 32px -16px rgba(40,28,20,.30);
+  --sh-3:0 48px 84px -40px rgba(40,28,20,.40);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  /* Texturas do kit TSA, em tons de café */
+  --grid:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/60px 60px;
+  --grid-b:linear-gradient(rgba(101,69,47,.06) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(101,69,47,.06) 1px,transparent 1px) 0 0/60px 60px;
+  --capa:linear-gradient(45deg,#2B1F17 0%,#38291F 52%,#4B3324 100%);
+  --nevoa:linear-gradient(180deg,#F4F2EE 0%,#F2F0EC 55%,#E9E4DC 82%,#DFD8CD 100%);
+  /* Pelagens: só na resenha e no retrato do animal */
+  --p-baio:#B58A4E; --p-preto:#2E2724; --p-tord:#ABA7A2; --p-alaz:#A4552E; --p-cast:#5E3B22; --p-palo:#D7B56E;
+  --cv-linha:#65452F;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+input,select{font:inherit}
+.fa{font-family:'FA';font-weight:900;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased}
+.fab{font-family:'FAB';font-weight:400;font-style:normal;line-height:1;display:inline-block}
+kbd{font:600 12px var(--font);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:2px 7px;background:#fff;color:var(--slate);margin-left:6px}
+
+/* Palco de 1920×1080 escalado para a janela, sem cortar nada */
+#viewport{position:fixed;inset:0;overflow:hidden;background:var(--brand-3)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);transform-origin:50% 50%;overflow:hidden;background:var(--bg)}
+#scenes{position:absolute;inset:0}
+.scene{position:absolute;inset:0;overflow:hidden;background:var(--nevoa)}
+.scene::before{content:'';position:absolute;inset:0;background:var(--grid-b);pointer-events:none;-webkit-mask:linear-gradient(180deg,#000 0%,transparent 70%);mask:linear-gradient(180deg,#000 0%,transparent 70%)}
+.scene.dark{background:var(--capa);color:#fff}
+.scene.dark::before{background:var(--grid);-webkit-mask:none;mask:none}
+
+/* Cabeçalho discreto: número da cena, título e assinatura TSA */
+#brand{position:absolute;left:64px;right:64px;top:30px;height:28px;display:flex;align-items:center;gap:14px;z-index:20;font:700 14px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);pointer-events:none;transition:opacity .3s}
+#brand-n{color:var(--brand-v);font-weight:800}
+#brand-n::after{content:'';display:inline-block;width:30px;height:3px;border-radius:2px;background:currentColor;vertical-align:middle;margin-left:14px}
+#brand img{height:22px;width:auto;margin-left:auto}
+#brand .b-light{display:none}
+body.brand-off #brand{opacity:0}
+body.brand-light #brand{color:var(--brand-l)}
+body.brand-light #brand-n{color:#fff}
+body.brand-light #brand .b-dark{display:none}
+body.brand-light #brand .b-light{display:block}
+
+#film{position:absolute;inset:0;z-index:40;background:var(--brand-3)}
+#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#film-hint{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:rgba(38,27,20,.92);color:#fff;padding:12px 20px;border-radius:8px;font-size:18px;font-weight:600;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+#film-hint[hidden]{display:none}
+#film-hint kbd{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);margin:0 4px}
+
+/* Cartela de capítulo: clara, alinhada à esquerda, com o número grande do capítulo */
+#chapter{position:absolute;inset:0;z-index:30;background:var(--nevoa);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:160px;visibility:hidden}
+.ch-num{position:relative;font:800 20px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--brand-v)}
+.ch-rule{position:relative;display:flex;align-items:center;width:420px;margin:26px 0 22px;transform-origin:0 50%}
+.ch-rule i{display:none}
+.ch-rule b{flex:1;height:3px;border-radius:2px;background:var(--brand-v)}
+.ch-title{position:relative;font-size:104px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
